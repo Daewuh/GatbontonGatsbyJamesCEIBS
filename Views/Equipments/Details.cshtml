@@ -1,0 +1,25 @@
+@model Equipment
+@{ ViewData["Title"] = "Equipment details"; }
+
+<h1 class="h3 mb-3">@Model.ItemName</h1>
+<div class="card shadow-sm"><div class="card-body">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.AssetTag)</dt><dd class="col-sm-9">@Model.AssetTag</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Brand)</dt><dd class="col-sm-9">@Model.Brand</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.CategoryId)</dt><dd class="col-sm-9">@Model.Category?.Name</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.UnitCost)</dt><dd class="col-sm-9">&#8369;@Model.UnitCost.ToString("N2")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.TotalQuantity)</dt><dd class="col-sm-9">@Model.TotalQuantity</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.AvailableStock)</dt><dd class="col-sm-9">@Model.AvailableStock</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DateAcquired)</dt><dd class="col-sm-9">@Model.DateAcquired.ToString("MMMM d, yyyy")</dd>
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">
+            @if (Model.IsOperational) { <span class="badge text-bg-success">Operational</span> }
+            else { <span class="badge text-bg-secondary">Under repair</span> }
+        </dd>
+    </dl>
+</div></div>
+<div class="mt-3 d-flex gap-2">
+    <a class="btn btn-lab" asp-controller="BorrowRecords" asp-action="Create" asp-route-equipmentId="@Model.Id">Borrow this item</a>
+    <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back to list</a>
+</div>

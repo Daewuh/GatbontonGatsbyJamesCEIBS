@@ -1,0 +1,14 @@
+@model Category
+@{ ViewData["Title"] = "Add category"; }
+<h1 class="h3 mb-3">Add category</h1>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" placeholder="e.g. Computers, Cameras, Lab Instruments" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <button type="submit" class="btn btn-lab">Save category</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div></div>

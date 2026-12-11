@@ -1,0 +1,69 @@
+@model IEnumerable<Equipment>
+@{ ViewData["Title"] = "Equipment"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Equipment</h1>
+    <a class="btn btn-lab" asp-action="Create">Add equipment</a>
+</div>
+
+<div class="card shadow-sm mb-3"><div class="card-body">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small mb-1" for="search">Search by item name or asset tag</label>
+            <input id="search" name="search" value="@ViewBag.Search" class="form-control" placeholder="e.g. Oscilloscope or LAB-PC-001" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small mb-1" for="categoryId">Category</label>
+            <select id="categoryId" name="categoryId" class="form-select" asp-items="(SelectList)ViewBag.Categories">
+                <option value="">All categories</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-lab flex-fill">Search</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
+</div></div>
+
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+    <thead>
+        <tr>
+            <th>Asset tag</th><th>Item</th><th>Brand</th><th>Category</th>
+            <th class="text-end">Unit cost</th><th class="text-center">Stock</th>
+            <th>Acquired</th><th>Status</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td class="fw-semibold">@e.AssetTag</td>
+            <td>@e.ItemName</td>
+            <td>@e.Brand</td>
+            <td>@e.Category?.Name</td>
+            <td class="text-end">&#8369;@e.UnitCost.ToString("N2")</td>
+            <td class="text-center">
+                <span class="badge @(e.AvailableStock == 0 ? "text-bg-danger" : e.AvailableStock <= 2 ? "text-bg-warning" : "text-bg-success")">
+                    @e.AvailableStock / @e.TotalQuantity
+                </span>
+            </td>
+            <td>@e.DateAcquired.ToString("yyyy-MM-dd")</td>
+            <td>
+                @if (e.IsOperational) { <span class="badge text-bg-success">Operational</span> }
+                else { <span class="badge text-bg-secondary">Under repair</span> }
+            </td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@e.Id">Details</a>
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@e.Id">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@e.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="9" class="text-center text-muted py-5">No equipment found. Add an item or adjust your search.</td></tr>
+    }
+    </tbody>
+</table>
+</div></div>

@@ -1,0 +1,34 @@
+@model BorrowRecord
+@{ ViewData["Title"] = "Borrow equipment"; }
+
+<h1 class="h3 mb-3">Borrow equipment</h1>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="BorrowerId" class="form-label"></label>
+                <select asp-for="BorrowerId" class="form-select" asp-items="(SelectList)ViewBag.BorrowerList">
+                    <option value="">Select a borrower</option>
+                </select>
+                <span asp-validation-for="BorrowerId" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="EquipmentId" class="form-label"></label>
+                <select asp-for="EquipmentId" class="form-select" asp-items="(SelectList)ViewBag.EquipmentList">
+                    <option value="">Select equipment</option>
+                </select>
+                <span asp-validation-for="EquipmentId" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" type="number" min="1" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-lab">Confirm borrow</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div></div>

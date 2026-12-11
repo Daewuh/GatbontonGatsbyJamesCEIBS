@@ -1,0 +1,14 @@
+@model Equipment
+@{ ViewData["Title"] = "Edit equipment"; }
+
+<h1 class="h3 mb-3">Edit @Model.ItemName</h1>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_Form" model="Model" />
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-lab">Save changes</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div></div>

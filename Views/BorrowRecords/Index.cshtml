@@ -1,0 +1,39 @@
+@model IEnumerable<BorrowRecord>
+@{ ViewData["Title"] = "Borrowing"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Borrowing records</h1>
+    <a class="btn btn-lab" asp-action="Create">Borrow equipment</a>
+</div>
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Borrower</th><th>Equipment</th><th class="text-center">Qty</th><th>Borrowed</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Borrower.FullName <span class="text-muted small">@r.Borrower.IdNumber</span></td>
+            <td>@r.Equipment.AssetTag - @r.Equipment.ItemName</td>
+            <td class="text-center">@r.Quantity</td>
+            <td>@r.BorrowDate.ToString("yyyy-MM-dd HH:mm")</td>
+            <td>
+                @if (r.IsReturned) { <span class="badge text-bg-success">Returned</span> }
+                else { <span class="badge text-bg-warning">Borrowed</span> }
+            </td>
+            <td class="text-end">
+                @if (!r.IsReturned)
+                {
+                    <form asp-action="Return" asp-route-id="@r.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-success">Return item</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="6" class="text-center text-muted py-5">Nothing has been borrowed yet.</td></tr>
+    }
+    </tbody>
+</table>
+</div></div>

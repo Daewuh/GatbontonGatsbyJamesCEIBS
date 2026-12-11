@@ -1,0 +1,18 @@
+@model Equipment
+@{ ViewData["Title"] = "Delete equipment"; }
+
+<h1 class="h3 mb-3">Delete equipment</h1>
+<div class="alert alert-warning">This permanently removes the item from inventory.</div>
+<div class="card shadow-sm"><div class="card-body">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Asset tag</dt><dd class="col-sm-9">@Model.AssetTag</dd>
+        <dt class="col-sm-3">Item</dt><dd class="col-sm-9">@Model.ItemName (@Model.Brand)</dd>
+        <dt class="col-sm-3">Category</dt><dd class="col-sm-9">@Model.Category?.Name</dd>
+        <dt class="col-sm-3">Stock</dt><dd class="col-sm-9">@Model.AvailableStock of @Model.TotalQuantity</dd>
+    </dl>
+</div></div>
+<form asp-action="Delete" method="post" class="mt-3 d-flex gap-2">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete equipment</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

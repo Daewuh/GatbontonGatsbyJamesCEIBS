@@ -1,0 +1,30 @@
+@model IEnumerable<Borrower>
+@{ ViewData["Title"] = "Borrowers"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Borrowers</h1>
+    <a class="btn btn-lab" asp-action="Create">Register borrower</a>
+</div>
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Full name</th><th>ID number</th><th>Loans</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.FullName</td>
+            <td>@b.IdNumber</td>
+            <td><span class="badge text-bg-info">@b.BorrowRecords.Count</span></td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@b.Id">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@b.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="4" class="text-center text-muted py-5">No borrowers registered yet.</td></tr>
+    }
+    </tbody>
+</table>
+</div></div>

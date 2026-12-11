@@ -1,0 +1,28 @@
+@{ ViewData["Title"] = "Dashboard"; }
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-1">Lab equipment at a glance</h1>
+        <p class="text-muted mb-0">Track what the lab owns, what is out on loan, and what needs repair.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-lab" asp-controller="BorrowRecords" asp-action="Create">Borrow equipment</a>
+        <a class="btn btn-outline-secondary" asp-controller="Equipments" asp-action="Create">Add equipment</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+        <div class="text-muted small">Equipment items</div><div class="display-6">@ViewBag.EquipmentCount</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+        <div class="text-muted small">Units available</div><div class="display-6">@ViewBag.AvailableUnits</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+        <div class="text-muted small">Active loans</div><div class="display-6">@ViewBag.ActiveLoans</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+        <div class="text-muted small">Under repair</div><div class="display-6">@ViewBag.UnderRepair</div></div></div></div>
+</div>
+
+<div class="card shadow-sm mt-4"><div class="card-body">
+    <h2 class="h6">First time here?</h2>
+    <p class="mb-0 text-muted">The database starts empty. Add a category, then equipment, then register a borrower before you record a loan.</p>
+</div></div>
